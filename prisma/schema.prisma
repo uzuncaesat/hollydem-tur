@@ -1,0 +1,51 @@
+// HollyDem Tur — tur sitesi veritabanı (Neon Postgres)
+// Vercel + Neon entegrasyonu DATABASE_URL (havuzlu) ve DATABASE_URL_UNPOOLED (doğrudan) değişkenlerini verir.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Tur {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  baslik      String
+  kategori    String // GUNUBIRLIK | KONAKLAMALI | YURTDISI
+  konum       String // "Safranbolu, Amasra"
+  sure        String // "Günübirlik", "1 Gece 2 Gün"
+  baslangic   DateTime  @db.Date
+  bitis       DateTime? @db.Date
+  fiyat       Int // kişi başı, tam sayı
+  paraBirimi  String    @default("TRY") // TRY | EUR | USD
+  kontenjan   Int?
+  kalkisYeri  String?
+  kalkisSaati String?
+  kapakFoto   String?
+  galeri      String[]
+  ozet        String
+  aciklama    String
+  dahil       String[]
+  haric       String[]
+  program     Json // [{ "baslik": "1. Gün", "metin": "..." }]
+  yayinda     Boolean   @default(true)
+  oneCikan    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([yayinda, baslangic])
+}
+
+model Yonetici {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  ad              String
+  sifreHash       String
+  basarisizDeneme Int       @default(0)
+  kilitliKadar    DateTime?
+  createdAt       DateTime  @default(now())
+}

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+/* Temel stiller katman içinde: Tailwind sınıfları bunları ezebilsin */
+@layer base {
+  body {
+    background: #ffffff;
+    color: theme(--color-metin);
+    font-family: theme(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: theme(--font-baslik);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme(--color-gunes);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .rakam {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
