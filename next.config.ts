@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
-    localPatterns: [{ pathname: "/dosya/**" }, { pathname: "/hero/**" }, { pathname: "/logo/**" }],
+    localPatterns: [{ pathname: "/dosya/**" }, { pathname: "/hero/**" }, { pathname: "/logo/**" }, { pathname: "/ornek/**" }],
   },
   experimental: {
     // Fotoğraflar tarayıcıda küçültülüp gönderiliyor; birkaç galeri fotoğrafı için pay bırakıldı

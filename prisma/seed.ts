@@ -1,4 +1,8 @@
 /*
+  Örnek tur fotoğrafları public/ornek/ altında; Unsplash lisanslı (ticari kullanım serbest, atıf gerekmez).
+  Kaynak: unsplash.com/photos/ grjpwLR2uF8 (Safranbolu), RYq1AnXkPxY (Uludağ), AMNuwxJktfk (Abant), xyyEpjHNe18 (Eskişehir),
+  Os2AlMKA9aY (Kapadokya), jFdBhbF66wc (Batum), JlX0Jc8BRb8 (Selanik), IDk9l8MwBps (Kuzguncuk)
+
   ÖRNEK turlar: site boş görünmesin diye. Veritabanında hiç tur yoksa ekler.
   Gerçek turlar panelden girilince bunları panelden silin.
     npx tsx --env-file=.env prisma/seed.ts
@@ -15,6 +19,7 @@ const HARIC_GUNUBIRLIK = ["Yemekler", "Müze ve ören yeri girişleri", "Kişise
 const ornekler = [
   {
     slug: "safranbolu-amasra-gezisi-2026-12-20",
+    kapakFoto: "/ornek/safranbolu.jpg",
     baslik: "Safranbolu ve Amasra Gezisi",
     kategori: "GUNUBIRLIK",
     konum: "Safranbolu, Amasra",
@@ -36,6 +41,7 @@ const ornekler = [
   },
   {
     slug: "bursa-uludag-turu-2026-12-26",
+    kapakFoto: "/ornek/uludag.jpg",
     baslik: "Bursa Uludağ Kar Turu",
     kategori: "GUNUBIRLIK",
     konum: "Uludağ, Bursa",
@@ -50,6 +56,7 @@ const ornekler = [
   },
   {
     slug: "bolu-abant-golcuk-turu-2026-12-27",
+    kapakFoto: "/ornek/abant.jpg",
     baslik: "Bolu Abant ve Gölcük Turu",
     kategori: "GUNUBIRLIK",
     konum: "Abant, Bolu",
@@ -64,6 +71,7 @@ const ornekler = [
   },
   {
     slug: "eskisehir-sira-gecesi-turu-2027-01-09",
+    kapakFoto: "/ornek/eskisehir.jpg",
     baslik: "Sıra Geceli Eskişehir Turu",
     kategori: "KONAKLAMALI",
     konum: "Eskişehir",
@@ -84,6 +92,7 @@ const ornekler = [
   },
   {
     slug: "kapadokya-yilbasi-turu-2026-12-30",
+    kapakFoto: "/ornek/kapadokya.jpg",
     baslik: "Yılbaşı Özel Kapadokya Turu",
     kategori: "KONAKLAMALI",
     konum: "Kapadokya, Nevşehir",
@@ -105,6 +114,7 @@ const ornekler = [
   },
   {
     slug: "batum-turu-2027-02-12",
+    kapakFoto: "/ornek/batum.jpg",
     baslik: "Karadeniz ve Batum Turu",
     kategori: "YURTDISI",
     konum: "Batum, Gürcistan",
@@ -128,6 +138,7 @@ const ornekler = [
   },
   {
     slug: "selanik-kavala-turu-2027-03-05",
+    kapakFoto: "/ornek/selanik.jpg",
     baslik: "Selanik ve Kavala Turu",
     kategori: "YURTDISI",
     konum: "Selanik, Kavala",
@@ -150,6 +161,7 @@ const ornekler = [
   },
   {
     slug: "istanbul-anadolu-yakasi-turu-2027-01-17",
+    kapakFoto: "/ornek/kuzguncuk.jpg",
     baslik: "İstanbul Anadolu Yakası Turu",
     kategori: "GUNUBIRLIK",
     konum: "Kuzguncuk, Beylerbeyi, Kadıköy",
